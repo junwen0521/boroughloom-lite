@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Pixel Art RPG Building Sprite Generator — BoroughLoom Lite | Cottages, Taverns, Shops, Towers &amp; Castles Online</title>
+<meta name="description" content="Free procedural 2D pixel art RPG building sprite generator that runs in your browser. Create cottages, timber houses, tavern inns, market shops, watchtowers and castle keeps with 6 free presets, 4 free town palettes, deterministic seeds, outline modes and a night-window glow preview. Export a free 32×32 building PNG. BoroughLoom Full Version adds all 16 archetypes, 24 presets, 14 palettes, stories / width / detail controls, 48×48 / 64×64 cells, 4-frame chimney smoke strips, night-window emission masks, separate ground shadow layers, 4/9 town block atlases and a Unity 2022.3/6 Editor plugin with 1-Click Building Prefab.">
+<meta name="keywords" content="free pixel art building generator, RPG building sprite, pixel art house, cottage sprite, tavern sprite, shop sprite, tower sprite, castle sprite, town buildings, top-down RPG assets, night window glow, procedural generation, sprite sheet, unity 2d, game assets">
+<meta name="author" content="Zhang Jun Wen">
+<meta name="copyright" content="Copyright (c) 2026 Zhang Jun Wen">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#16110d">
+<link rel="canonical" href="https://junwen0521.github.io/boroughloom-lite/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BoroughLoom Lite">
+<meta property="og:title" content="BoroughLoom Lite — Free Pixel Art RPG Building Sprite Generator Online">
+<meta property="og:description" content="Free browser procedural 2D pixel art RPG building sprite generator: 6 archetypes, 6 presets, 4 palettes, deterministic seeds, night-window glow preview, free 32×32 building PNG export. Full Version adds 16 archetypes, 24 presets, 14 palettes, 48×48 / 64×64, 4-frame chimney smoke strips, night-window emission masks, ground shadow layers, town block atlases and a Unity plugin with 1-Click Building Prefab.">
+<meta property="og:image" content="https://junwen0521.github.io/boroughloom-lite/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BoroughLoom — procedural 2D pixel art RPG buildings, taverns, towers, castles and night-window emission">
+<meta property="og:url" content="https://junwen0521.github.io/boroughloom-lite/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BoroughLoom Lite — Free Pixel Art RPG Building Sprite Generator Online">
+<meta name="twitter:description" content="Free procedural pixel art cottages, taverns, shops, towers and castles with deterministic seeds, town palettes, night-window glow preview and free 32×32 PNG export.">
+<meta name="twitter:image" content="https://junwen0521.github.io/boroughloom-lite/og-cover.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%231a120c%22/><polygon points=%224,15 16,4 28,15%22 fill=%22%23c8623a%22/><rect x=%227%22 y=%2215%22 width=%2218%22 height=%2213%22 fill=%22%23e6cfa4%22/><rect x=%2210%22 y=%2218%22 width=%224%22 height=%224%22 fill=%22%23ffd35a%22/><rect x=%2218%22 y=%2218%22 width=%224%22 height=%224%22 fill=%22%23ffd35a%22/><rect x=%2214%22 y=%2222%22 width=%224%22 height=%226%22 fill=%22%236b4226%22/></svg>">
+<link rel="stylesheet" href="lite.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "BoroughLoom Lite",
+  "url": "https://junwen0521.github.io/boroughloom-lite/",
+  "applicationCategory": "DesignApplication",
+  "applicationSubCategory": "Pixel art RPG building and town structure sprite generator",
+  "operatingSystem": "Any (web browser)",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Zhang Jun Wen" }
+}
+</script>
+</head>
+<body>
+<div class="promo-banner" id="promoBanner">
+  <span class="promo-text"><strong>BoroughLoom Lite</strong> · Free Browser Edition — 6 building archetypes, 6 presets, 4 palettes, seed randomize, night-window glow preview &amp; free 32×32 building PNG export.</span>
+  <a class="cta" id="bannerCta" href="https://wuyoung.gumroad.com/" target="_blank" rel="noopener">Get Full Version ($5.99)</a>
+</div>
+
+<header class="top">
+  <div class="logo" aria-hidden="true">B</div>
+  <div>
+    <h1>BoroughLoom <span class="lite-tag">Lite</span></h1>
+    <p class="sub">Free Procedural 2D Pixel Art RPG Building, Cottage, Tavern, Shop, Tower &amp; Castle Sprite Generator · 100% offline · deterministic seeds</p>
+  </div>
+  <div class="spacer"></div>
+  <span class="badge">6 free archetypes</span><span class="badge">6 free presets</span><span class="badge">4 free palettes</span><span class="badge">Night glow preview</span><span class="badge">32 px PNG export</span>
+</header>
+
+<main class="app">
+  <section class="panel" id="leftPanel" aria-label="Building archetype, presets and palettes">
+    <h2>Building archetype <span class="count">6 free / 16</span></h2>
+    <div class="archGrid" id="archGrid"></div>
+
+    <h2>Presets <span class="count">6 free / 24</span></h2>
+    <div class="presets" id="presetButtons"></div>
+
+    <h2>Town palette <span class="count">4 free / 14</span></h2>
+    <div class="palettes" id="paletteButtons"></div>
+
+    <h2>Building details (stories, width, extras, smoke)</h2>
+    <div class="seg" id="partsSeg">
+      <button class="locked" data-lock="details">Stories 1–4 <span class="lock">🔒 PRO</span></button>
+      <button class="locked" data-lock="details">Building Width <span class="lock">🔒 PRO</span></button>
+      <button class="locked" data-lock="details">Detail Extras <span class="lock">🔒 PRO</span></button>
+      <button class="locked" data-lock="details">Chimney Smoke / Lantern <span class="lock">🔒 PRO</span></button>
+    </div>
+
+    <h2>Outline</h2>
+    <div class="seg" id="outlineSeg">
+      <button data-outline="0" class="active">Black</button>
+      <button data-outline="1">Darkened Tint</button>
+      <button data-outline="2">None</button>
+    </div>
+
+    <h2>Cell size</h2>
+    <div class="seg" id="sizeSeg">
+      <button data-size="32" class="active">32×32</button>
+      <button data-size="48" class="locked" data-lock="hd">48×48 HD <span class="lock">🔒 PRO</span></button>
+      <button data-size="64" class="locked" data-lock="hd">64×64 HD <span class="lock">🔒 PRO</span></button>
+    </div>
+
+    <h2>Separate ground shadow layer <span class="lock">🔒 PRO</span></h2>
+    <div class="seg"><button class="locked" data-lock="shadow">Ground Shadow Layer <span class="lock">🔒 PRO</span></button></div>
+  </section>
+
+  <section class="stage" aria-label="Building preview">
+    <div class="panel toolbar">
+      <span class="hint">View</span>
+      <div class="seg" id="viewSeg">
+        <button data-view="day" class="active">☀ Day</button>
+        <button data-view="night" id="btnNight">🌙 Night Glow</button>
+      </div>
+      <span class="hint">Zoom</span>
+      <div class="seg" id="zoomSeg">
+        <button data-zoom="2">2x</button>
+        <button data-zoom="4">4x</button>
+        <button data-zoom="6" class="active">6x</button>
+        <button data-zoom="8">8x</button>
+      </div>
+      <span class="hint">Backdrop</span>
+      <div class="seg" id="bgSeg">
+        <button data-bg="meadow" class="active">Grass Town</button>
+        <button data-bg="checker">Checkerboard</button>
+        <button data-bg="light">Light</button>
+      </div>
+      <button class="locked" data-lock="anim">▶ 4-Frame Chimney Smoke Animation <span class="lock">🔒 PRO</span></button>
+      <button class="locked" data-lock="shadow">Shadow Layer Preview <span class="lock">🔒 PRO</span></button>
+    </div>
+    <div class="canvasWrap bg-meadow" id="previewWrap">
+      <canvas id="preview" width="192" height="192" aria-label="Building preview"></canvas>
+    </div>
+    <div class="frameInfo" id="frameInfo">Day view · frame smoke0 · 32×32</div>
+    <div class="status" id="status" role="status"></div>
+
+    <div class="panel seo">
+      <h2>Free pixel art RPG building, cottage, tavern, shop, tower and castle sprite generator for indie games</h2>
+      <p>BoroughLoom Lite procedurally draws crisp <strong>2D pixel art RPG buildings</strong> right in your browser: <strong>cottages</strong>, <strong>timber houses</strong>, <strong>taverns</strong>, <strong>market shops</strong>, <strong>watchtowers</strong> and <strong>castle keeps</strong>. Pick one of 6 free archetypes, load one of 6 starter presets, switch between 4 town palettes, change the deterministic seed to build new variations, choose the outline style, and toggle the <strong>night-window glow preview</strong> to see lit windows and lanterns at night. Export a free <strong>32×32 building PNG</strong>. No install, no account, no uploads — it works offline from a downloaded copy too. Every sprite you generate is yours to use in commercial and non-commercial games.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="rightPanel" aria-label="Seed, current building and export">
+    <h2>Current building</h2>
+    <div class="kv" id="buildingKv"></div>
+
+    <label for="seedInput">Seed (deterministic)</label>
+    <div class="row">
+      <input type="number" id="seedInput" min="0" max="2147483647" step="1" value="104729">
+      <button id="btnRandom" style="flex:0 0 auto">🎲 Randomize</button>
+    </div>
+
+    <h2 style="margin-top:16px">Export (32×32 cells)</h2>
+    <div class="exportList">
+      <button id="btnExportPng" class="primary">⬇ Building PNG (32×32, free)</button>
+      <button id="btnExportStrip" class="locked" data-lock="strip">4-Frame Chimney Smoke / Lantern Strip PNG <span class="lock">🔒 PRO</span></button>
+      <button id="btnExportEmission" class="locked" data-lock="emission">Night-Window Emission Mask PNG <span class="lock">🔒 PRO</span></button>
+      <button id="btnExportShadow" class="locked" data-lock="shadow">Separate Ground Shadow Layer PNG <span class="lock">🔒 PRO</span></button>
+      <button id="btnExportHd" class="locked" data-lock="hd">48×48 / 64×64 HD Exports <span class="lock">🔒 PRO</span></button>
+      <button id="btnExportAtlas" class="locked" data-lock="atlas">Town Block Atlas Sheet PNG (4 / 9) <span class="lock">🔒 PRO</span></button>
+      <button id="btnExportPreset" class="locked" data-lock="preset">Export Preset (.boroughloom.json) <span class="lock">🔒 PRO</span></button>
+      <button id="btnUnity" class="locked" data-lock="unity">Unity 2022.3/6 Editor Plugin &amp; 1-Click Building Prefab <span class="lock">🔒 PRO</span></button>
+    </div>
+
+    <div class="upgrade" id="upgradeBox">
+      <h3>BoroughLoom Full Version</h3>
+      <ul>
+        <li>All <strong>16 archetypes</strong> &amp; <strong>24 built-in presets</strong></li>
+        <li>All <strong>14 town palettes</strong> &amp; full building controls (stories, width, detail extras, chimney smoke / lantern)</li>
+        <li><strong>48×48 &amp; 64×64</strong> cell sizes &amp; separate ground shadow layer</li>
+        <li><strong>4-frame chimney smoke / lantern strip</strong> + <strong>night-window emission mask</strong> + <strong>ground shadow layer PNG</strong></li>
+        <li><strong>4 / 9</strong> town block atlas sheet PNG export</li>
+        <li><strong>.boroughloom.json</strong> deterministic preset export (shared with Unity)</li>
+        <li><strong>Unity 2022.3 LTS+ / Unity 6</strong> Editor plugin: pixel-identical C# engine, Multiple-Sprite auto-slicer, bottom-centre pivots for Y-sorting &amp; 1-Click Building Prefab with NightGlow overlay</li>
+      </ul>
+      <a class="cta block" id="upgradeCta" href="https://wuyoung.gumroad.com/" target="_blank" rel="noopener">Get Full Version ($5.99)</a>
+      <p class="small">Also on the Unity Asset Store ($8.99).</p>
+    </div>
+  </section>
+</main>
+
+<section class="compare panel" aria-label="Lite vs Full comparison">
+  <h2>BoroughLoom Lite vs Full Version</h2>
+  <table>
+    <thead><tr><th>Feature</th><th>Lite (free)</th><th>Full Version ($5.99 Gumroad / $8.99 Unity Asset Store)</th></tr></thead>
+    <tbody>
+      <tr><td>RPG building &amp; town structure archetypes</td><td>6 (Cottage, Timber House, Tavern Inn, Market Shop, Watchtower, Castle Keep)</td><td>All 16</td></tr>
+      <tr><td>Built-in presets</td><td>6 starter</td><td>All 24</td></tr>
+      <tr><td>Town palettes</td><td>4</td><td>All 14</td></tr>
+      <tr><td>Seed &amp; randomize, outline style</td><td>✔</td><td>✔</td></tr>
+      <tr><td>Night-window glow preview</td><td>✔ (preview only)</td><td>✔</td></tr>
+      <tr><td>Stories, width, detail extras, chimney smoke / lantern controls</td><td><span class="lock">🔒 PRO</span></td><td>✔</td></tr>
+      <tr><td>Single building PNG export</td><td>32×32</td><td>32×32, 48×48 &amp; 64×64</td></tr>
+      <tr><td>4-frame chimney smoke / lantern strip PNG</td><td><span class="lock">🔒 PRO</span></td><td>✔</td></tr>
+      <tr><td>Night-window emission mask PNG</td><td><span class="lock">🔒 PRO</span></td><td>✔</td></tr>
+      <tr><td>Separate ground shadow layer PNG</td><td><span class="lock">🔒 PRO</span></td><td>✔</td></tr>
+      <tr><td>Town block atlas sheet PNG (4 / 9)</td><td><span class="lock">🔒 PRO</span></td><td>✔</td></tr>
+      <tr><td>.boroughloom.json preset export</td><td><span class="lock">🔒 PRO</span></td><td>✔</td></tr>
+      <tr><td>Unity 2022.3 LTS+ / Unity 6 Editor plugin, Y-Sort slicer &amp; 1-Click Building Prefab with NightGlow</td><td><span class="lock">🔒 PRO</span></td><td>✔</td></tr>
+    </tbody>
+  </table>
+  <p class="center"><a class="cta" id="compareCta" href="https://wuyoung.gumroad.com/" target="_blank" rel="noopener">Get Full Version ($5.99)</a></p>
+</section>
+
+<footer>
+  <nav class="foot-links">More free tools:
+    <a href="https://junwen0521.github.io/sylvaloom-lite/">SylvaLoom Lite</a> ·
+    <a href="https://junwen0521.github.io/hullloom-lite/">HullLoom Lite</a> ·
+    <a href="https://junwen0521.github.io/actorloom-lite/">ActorLoom Lite</a> ·
+    <a href="https://junwen0521.github.io/relicloom-lite/">RelicLoom Lite</a> ·
+    <a href="https://wuyoung.gumroad.com/">Wuyoung Gumroad Store</a>
+  </nav>
+  <div>Sprites you generate are 100% yours, royalty-free · Works fully offline from file:// or https:// · No AI/ML: 100% deterministic math-based pixel generation · Copyright (c) 2026 Zhang Jun Wen</div>
+</footer>
+
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    <h3 id="modalTitle">🔒 Full Version feature</h3>
+    <p id="modalText"></p>
+    <ul class="modal-list">
+      <li>16 archetypes &amp; 24 presets</li>
+      <li>14 town palettes &amp; full building controls (stories, width, extras, smoke)</li>
+      <li>48×48 &amp; 64×64 cells, separate ground shadow layer</li>
+      <li>4-frame chimney smoke / lantern strip, night-window emission mask &amp; ground shadow layer PNG</li>
+      <li>4 / 9 town block atlas sheets &amp; .boroughloom.json presets</li>
+      <li>Unity 2022.3 LTS+ / Unity 6 Editor plugin, Y-Sort slicer &amp; 1-Click Building Prefab</li>
+    </ul>
+    <a class="cta block" id="modalCta" href="https://wuyoung.gumroad.com/" target="_blank" rel="noopener">Get Full Version ($5.99)</a>
+  </div>
+</div>
+
+<script src="engine.js"></script>
+<script src="lite.js"></script>
+</body>
+</html>
